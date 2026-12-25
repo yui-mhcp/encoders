@@ -2,7 +2,9 @@
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![License](https://img.shields.io/badge/licence-AGPL--3.0-green.svg)
-![Version](https://img.shields.io/badge/version-1.1.0-orange.svg)
+![Version](https://img.shields.io/badge/version-1.2.0-orange.svg)
+
+> :warning: **Read-only copy** : this repository is a copy of [companion](https://github.com/yui-mhcp/companion), the main `yui-mhcp` project, specialized in embedding models. It is updated at each release, and keeps its own documentation, notebooks and learning resources. Please open your issues and pull requests in [companion](https://github.com/yui-mhcp/companion/issues) ! :smile:
 
 This repository implements **encoder models**, i.e. models that map their inputs (audio, text, ...) to a fixed-size vector space (the *embedding* space) in which similar inputs are close to each other. It powers two main use-cases : **speaker verification** (audio) and **information retrieval / RAG** (text).
 
@@ -45,6 +47,7 @@ Check the [CHANGELOG](CHANGELOG.md) file for the latest updates of this project,
 │   │   └── rag.py                   : Retrieval-Augmented-Generation layer (vector database + semantic search)
 │   └── weights_converter.py     : utilities to convert weights between different models
 ├── pretrained_models        : pretrained checkpoints (e.g., the `bge-m3` text encoder)
+├── runtimes                 : model runtimes (`keras`, `transformers`, `ONNX`, `TensorRT`, `TensorRT-LLM` and `llama.cpp`)*
 ├── tests                    : `pytest` suite mirroring the `utils` / `loggers` and model tree*
 ├── utils                    : shared data-processing / keras utilities*
 ├── information_retrieval.ipynb : notebook illustrating information retrieval / RAG with `TextEncoder`
@@ -59,7 +62,7 @@ Check the [CHANGELOG](CHANGELOG.md) file for the latest updates of this project,
 └── __version__.py              : single-source project version
 ```
 
-\* The `loggers`, `utils`, `models/core` and most of the `tests` tree are the shared foundation maintained in the [data_processing](https://github.com/yui-mhcp/data_processing) and [base_dl_project](https://github.com/yui-mhcp/base_dl_project) repositories — check them for more information on these modules and the `BaseModel` interface.
+\* The `loggers`, `runtimes`, `utils`, `models/core` and most of the `tests` tree are the shared foundation maintained in [companion](https://github.com/yui-mhcp/companion) — check the [data_processing](https://github.com/yui-mhcp/data_processing) and [base_dl_project](https://github.com/yui-mhcp/base_dl_project) repositories for more information on these modules and the `BaseModel` interface.
 
 **Important Note** : this project is the keras 3 extension of the [siamese networks](https://github.com/yui-mhcp/siamese_networks) project. All features are not available yet : the `TextEncoder` / RAG flow is finalized, while the `AudioEncoder` / speaker-verification flow is still being converted. Once the conversion is completely finalized, the siamese networks project will be removed in favor of this one.
 
@@ -126,7 +129,21 @@ query = 'What is an embedding ?'
 res = search(model, database, query, k = 3)
 ```
 
-**[EXPERIMENTAL] Accelerated inference** : the `TextEncoder` can also run on the [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) `LLM API` (`runtime = 'trt_llm_api'`, `encode_only` mode), which packs variable-length batches without padding (×1.75–2.9 faster than `transformers` on mixed-length batches, measured in `float16` on an RTX 5090). **Known limitation** : `bge-m3` (`XLMRobertaModel`) is not yet supported by the upstream TensorRT-LLM library (tested with `1.3.0rc29`), so this runtime currently requires a TensorRT-LLM build with `XLMRoberta` support for the pytorch backend.
+**Without any Deep Learning framework** : the `TextEncoder` can run on [llama.cpp](https://github.com/ggml-org/llama.cpp) with a quantized (`GGUF`) model, see the `llama.cpp` section of the [installation guide](INSTALLATION.md) :
+
+```python
+from models.encoder.text_encoder import TextEncoder
+
+model = TextEncoder(
+    name    = 'bge-m3-gguf',
+    runtime = 'llama_cpp',
+    path    = 'ggml-org/bge-m3-Q8_0-GGUF',
+    encode_only = True
+)
+embeddings = model.embed(['Hello World !', 'Bonjour le monde !'])
+```
+
+**[EXPERIMENTAL] Accelerated inference** : the `TextEncoder` can also run on the [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) `LLM API` (`runtime = 'trt_llm_api'`, `encode_only` mode), which packs variable-length batches without padding (×1.75–2.9 faster than `transformers` on mixed-length batches, measured in `float16` on an RTX 5090). **Known limitation** : `bge-m3` (`XLMRobertaModel`) is not yet supported by the upstream TensorRT-LLM library (tested with `1.4.0rc6`), so this runtime currently requires a TensorRT-LLM build with `XLMRoberta` support for the pytorch backend.
 
 See the `information_retrieval.ipynb` notebook for the full walkthrough (document ingestion, vector database, semantic search). The `speaker_verification.ipynb` notebook illustrates the `AudioEncoder` flow (still being finalized). :smile:
 
@@ -156,6 +173,7 @@ Tests are annotated with markers (declared in `pyproject.toml`) so the suite ada
 - [x] Implement a `VectorIndex` for information retrieval
 - [x] Implement the RAG layer (`models/encoder/rag.py`) on top of `TextEncoder`
 - [x] Support the `TensorRT-LLM` `LLM API` for text encoders (experimental)
+- [x] Support `llama.cpp` for text encoders (quantized `GGUF` models)
 - [ ] Convert the `siamese_networks` project :
     - [x] Implement the `BaseEncoder` class
     - [ ] Implement the `BaseSiamese` class

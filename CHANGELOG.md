@@ -2,6 +2,25 @@
 
 This file tracks the major updates of the [encoders](https://github.com/yui-mhcp/encoders) project. For the global, cross-project overview of all the `yui-mhcp` repositories, see the [central CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) :smile:
 
+## [v1.2.0] - 25/12/2026 - Christmas update ! :yum:
+
+The text encoders now run on `llama.cpp`, without any Deep Learning framework !
+
+### Major updates
+
+- This repository becomes a **read-only copy** of [companion](https://github.com/yui-mhcp/companion), the new main repository of the `yui-mhcp` projects. It keeps its own documentation and notebooks, but the issues and pull requests are now welcome in [companion](https://github.com/yui-mhcp/companion/issues) !
+- New `llama_cpp` runtime (`runtimes/llama_cpp/`) : quantized (`GGUF`) language and embedding models, through the `llama-server` of [llama.cpp](https://github.com/ggml-org/llama.cpp), without CUDA toolkit, `torch` nor `tensorflow` ! The `bge-m3` model is supported (`encode_only = True`)
+- **[BREAKING CHANGE]** The runtimes have moved from `utils/keras/runtimes` to the new `runtimes` module, at the root of the project : replace `from utils.keras import build_runtime` by `from runtimes import build_runtime`
+- **[BREAKING CHANGE]** The legacy TensorRT-LLM engines have been removed (`runtime = 'trt_llm'`, `CustomModelRunnerCpp` and the `BERT` runtime) : use the `LLM API` instead (`runtime = 'trt_llm_api'`)
+
+### Minor updates
+
+- The `TextEncoder` shares its tokenizer with its runtime, instead of loading it twice
+- **[BREAKING CHANGE]** `get_text_hash` (`models/encoder/rag.py`) has been replaced by `utils.hash_text`
+- The text accuracy metric (`custom_train_objects/metrics/text_accuracy.py`) is now shipped with this project
+- The shared `utils` / `loggers` / `models/core` foundation has been synced (see the [data_processing CHANGELOG](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md) and the [base_dl_project CHANGELOG](https://github.com/yui-mhcp/base_dl_project/blob/main/CHANGELOG.md)) : better pdf parsing, new `Tokenizer.escape_special_tokens` and new tests
+- The [installation guide](INSTALLATION.md) has been updated : `llama.cpp` section, and `tensorrt_llm 1.4.0rc6` with `torch 2.15`
+
 ## [v1.1.0] - 01/11/2026 - November update ! :yum:
 
 Minor release, mainly synced with the shared foundation, with an experimental TensorRT-LLM support for text encoders !

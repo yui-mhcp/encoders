@@ -10,19 +10,14 @@
 # limitations under the License.
 
 import logging
-import hashlib
 
 from loggers import timer
-from utils import expand_path
+from utils import expand_path, hash_text
 from utils.databases import VectorDatabase
 from utils.embeddings.index import NumpyIndex
 from utils.text import parse_document, chunks_from_paragraphs, format_text
 
 logger = logging.getLogger(__name__)
-
-def get_text_hash(text):
-    """ Return the deduplication key for an embedded text (see `build_database` `primary_key`) """
-    return hashlib.sha1(text.encode('utf-8')).hexdigest()
 
 def build_database(path = None, *, encoder = None, index = None, ** kwargs):
     """
@@ -135,7 +130,7 @@ def _finalize_chunks(chunks, format = None):
     """ Sets the `formatted` (the effectively embedded text) and `hash` entries of each chunk """
     for chunk in chunks:
         chunk['formatted'] = format_text(format, ** chunk) if format else chunk.get('text', '')
-        chunk['hash']      = get_text_hash(chunk['formatted'])
+        chunk['hash']      = hash_text(chunk['formatted'])
     return chunks
 
 @timer

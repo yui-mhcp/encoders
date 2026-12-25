@@ -34,6 +34,9 @@ class TextEncoder(TextModelMixin, BaseEncoder):
         super().__init__(pretrained = pretrained, ** kwargs)
 
         if hasattr(self.model, 'set_tokens'): self.model.set_tokens(** self.model_tokens)
+        # the runtime's own tokenization (e.g. the LLM API tokenizer of `trt_llm_api`) then uses the
+        # tokenizer encoding the texts, instead of loading the checkpoint's `transformers` one
+        if hasattr(self.model, 'set_tokenizer'): self.model.set_tokenizer(self.tokenizer)
 
     def build(self, model = None, pretrained = None, ** kwargs):
         if model is None:
