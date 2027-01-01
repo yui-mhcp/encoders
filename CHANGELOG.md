@@ -2,6 +2,26 @@
 
 This file tracks the major updates of the [encoders](https://github.com/yui-mhcp/encoders) project. For the global, cross-project overview of all the `yui-mhcp` repositories, see the [central CHANGELOG](https://github.com/yui-mhcp/yui-mhcp/blob/main/CHANGELOG.md) :smile:
 
+## [v1.3.0] - 01/01/2027 - New Year update ! :yum:
+
+The `AudioEncoder` is back, with its pretrained weights !
+
+### Major updates
+
+- The `AudioEncoder` is back, converted to `keras 3` ! :yum: The `audio_encoder_256_mel_lstm` model is now published on [Hugging Face](https://huggingface.co/yui-mhcp/audio_encoder_256_mel_lstm), and automatically downloaded at its first use (the Google Drive archive is now considered as legacy)
+- The `speaker_verification` notebook has been updated : it downloads its own samples, compares multiple recording sessions, and computes the `Equal Error Rate`
+- The `AudioEncoder` now embeds the complete audios at inference, making its results deterministic (the random crop is only used for training)
+
+### Minor updates
+
+- The `GE2EMetric` is back (`custom_train_objects/metrics/ge2e_metric.py`)
+- `huggingface_hub` is now a dependency of the project
+- The shared `utils` / `loggers` / `models/core` foundation has been synced (see the [data_processing CHANGELOG](https://github.com/yui-mhcp/data_processing/blob/main/CHANGELOG.md) and the [base_dl_project CHANGELOG](https://github.com/yui-mhcp/base_dl_project/blob/main/CHANGELOG.md))
+
+### Bugs fixed
+
+- The `contrast` mode of `GE2ELoss` and `GE2EMetric` is now properly working
+
 ## [v1.2.0] - 25/12/2026 - Christmas update ! :yum:
 
 The text encoders now run on `llama.cpp`, without any Deep Learning framework !

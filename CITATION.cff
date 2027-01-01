@@ -6,11 +6,11 @@ abstract: >-
   encoder for speaker verification and a bge-m3 text encoder with a RAG layer
   (vector database + semantic search) — part of the yui-mhcp projects.
 authors:
-  - name: "yui"
+  - name: "yui-mhcp"
     email: "yui-mhcp@tutanota.com"
 type: software
-version: 1.2.0
-date-released: 2026-12-25
+version: 1.3.0
+date-released: 2027-01-01
 license: AGPL-3.0-or-later
 url: "https://github.com/yui-mhcp"
 repository-code: "https://github.com/yui-mhcp/encoders"
@@ -22,3 +22,13 @@ keywords:
   - information-retrieval
   - rag
   - tensorrt
+preferred-citation:
+  type: software
+  title: "Companion: An Open-Source Engine for Local AI Companions with Long-Term Memory"
+  authors:
+    - name: "yui-mhcp"
+      email: "yui-mhcp@tutanota.com"
+  year: 2026
+  license: AGPL-3.0-or-later
+  url: "https://github.com/yui-mhcp/companion"
+  repository-code: "https://github.com/yui-mhcp/companion"

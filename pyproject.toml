@@ -41,6 +41,7 @@ dependencies = [
     "msgspec",          # utils/file_utils.py: fast json (guarded by try/except)
     "scikit-learn",     # encoder clustering evaluation + utils/plot_utils.py
     "umap-learn",       # utils/plot_utils.py: embeddings projection
+    "huggingface_hub",  # models/core/utils/hub.py: download of the published models
 ]
 
 [project.urls]
